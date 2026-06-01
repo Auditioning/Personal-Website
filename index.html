@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yow Rui Peng — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #08101e;
+    --border: #1a2d47;
+    --border-light: #243d5c;
+    --gold: #c9a96e;
+    --accent2: #7eb8d4;
+    --text: #e8edf2;
+    --muted: #6a8099;
+    --card: #0d1828;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.4rem 4rem;
+    background: rgba(8,16,30,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 4rem;
+    padding-top: 6rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 65%);
+    top: 50%; right: -150px;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-orb2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(126,184,212,0.05) 0%, transparent 70%);
+    bottom: 10%; left: -100px;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    color: var(--text);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.25s forwards;
+  }
+
+  .hero-subtitle {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #8aa0b8;
+    max-width: 520px;
+    margin-bottom: 3rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.75s forwards;
+  }
+
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+
+  .btn-primary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+
+  .btn-primary:hover { background: var(--gold); color: var(--bg); }
+
+  .btn-ghost {
+    border: 1px solid var(--border-light);
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 7rem 4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .section-num {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border-light), transparent);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .project-card:hover { background: #0f1f35; }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 3rem; right: 3rem;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+  }
+
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+
+  .tech-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border-light);
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    transition: gap 0.2s;
+  }
+
+  .project-link:hover { gap: 1rem; }
+
+  /* ACHIEVEMENTS */
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .achievement-card {
+    background: var(--card);
+    padding: 2.2rem;
+    transition: background 0.3s;
+  }
+
+  .achievement-card:hover { background: #0f1f35; }
+
+  .achievement-icon { font-size: 1.3rem; margin-bottom: 1rem; }
+
+  .achievement-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .achievement-detail {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .achievement-year {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: var(--accent2);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* EDUCATION */
+  .edu-timeline { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
+
+  .edu-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .edu-year-cell {
+    background: var(--card);
+    padding: 2rem 2.2rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .edu-year {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .edu-content {
+    background: var(--card);
+    padding: 2rem 2.5rem;
+    transition: background 0.3s;
+  }
+
+  .edu-content:hover { background: #0f1f35; }
+
+  .edu-school {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+
+  .edu-level {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.04em;
+    font-weight: 300;
+  }
+
+  .edu-results { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .edu-badge {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgba(201,169,110,0.3);
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .edu-badge.blue {
+    border-color: rgba(126,184,212,0.3);
+    color: var(--accent2);
+  }
+
+  /* LEADERSHIP */
+  .leadership-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 3.5rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leadership-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, transparent, var(--gold), transparent);
+  }
+
+  .leadership-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.2rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+
+  .leadership-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.8rem;
+    font-weight: 500;
+  }
+
+  .leadership-details {
+    font-size: 0.97rem;
+    color: var(--muted);
+    line-height: 1.9;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .contact-left { background: var(--card); padding: 3.5rem; }
+
+  .contact-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .contact-sub {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .contact-right {
+    background: var(--card);
+    padding: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .contact-item-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+
+  .contact-item-value {
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 300;
+  }
+
+  .contact-item-value a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-item-value a:hover { opacity: 0.7; }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 1.8rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* PARALLAX LINES */
+  .parallax-line {
+    position: fixed;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(201,169,110,0.07), transparent);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .parallax-line:nth-child(1) { left: 20%; }
+  .parallax-line:nth-child(2) { left: 80%; }
+
+  /* SCROLL PROGRESS */
+  #scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--accent2));
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-stats { position: static; transform: none; flex-direction: row; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stat-box { min-width: auto; flex: 1; }
+    section { padding: 4rem 1.5rem; }
+    .projects-grid, .achievements-grid, .contact-inner { grid-template-columns: 1fr; }
+    .edu-row { grid-template-columns: 1fr; }
+    .leadership-block { grid-template-columns: 1fr; gap: 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div class="parallax-line"></div>
+<div class="parallax-line"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Yow Rui Peng</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding-top:0;">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-eyebrow">Malaysia · Singapore · 2026</div>
+  <h1 class="hero-name">Yow<br>Rui Peng</h1>
+  <div class="hero-subtitle">Applied AI · ASEAN Scholar</div>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">
+    A developer and Applied AI student at the Singapore Institute of Technology, awarded the ASEAN Scholarship. Focused on building intelligent, security-conscious systems at the intersection of software engineering and machine learning.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="https://github.com" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-tag">Security · Artificial Intelligence</div>
+      <div class="project-name">PhishGuard</div>
+      <p class="project-desc">
+        A real-time phishing detection web application combining rule-based security analysis with an AI-powered summary layer. Evaluates SSL certificates, redirect chains, typosquatting patterns, and domain signals — producing a composite risk score capped at 100.
+      </p>
+      <div class="tech-stack">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">Groq AI</span>
+        <span class="tech-tag">LLaMA 3.3 70B</span>
+      </div>
+      <a href="https://phishguardapp.up.railway.app/" target="_blank" class="project-link">Live Demo →</a>
+    </div>
+    <div class="project-card reveal" style="display:flex;align-items:center;justify-content:center;min-height:300px;">
+      <div style="text-align:center;opacity:0.25;">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--gold);letter-spacing:0.05em;margin-bottom:0.5rem;">COMING SOON</div>
+        <div style="font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);">Next Project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🥉</div>
+      <div class="achievement-title">SASMO Bronze Medal</div>
+      <p class="achievement-detail">Singapore and Asian Schools Math Olympiad — Bronze Medal in mathematical problem solving and competition mathematics.</p>
+      <span class="achievement-year">2022</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🏆</div>
+      <div class="achievement-title">ChengJingRun Mathematics Cup</div>
+      <p class="achievement-detail">Awarded Credit in 2022 and Proficiency in 2023 — demonstrating consistent growth in competitive mathematics.</p>
+      <span class="achievement-year">2022 · 2023</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">⭐</div>
+      <div class="achievement-title">Model Student Award</div>
+      <p class="achievement-detail">Recognised as Model Student in the 2023 graduating cohort at Poi Lam High School (SUWA), Ipoh.</p>
+      <span class="achievement-year">2023</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">✍️</div>
+      <div class="achievement-title">English Essay Competitions</div>
+      <p class="achievement-detail">Multiple competition achievements in English essay writing throughout the A-Level years.</p>
+      <span class="achievement-year">2024 – Present</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎓</div>
+      <div class="achievement-title">ASEAN Scholarship — SIT</div>
+      <p class="achievement-detail">Awarded the ASEAN Scholarship to pursue the Applied AI programme at Singapore Institute of Technology.</p>
+      <span class="achievement-year">2026</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🌐</div>
+      <div class="achievement-title">IELTS 7.5 · Reading 9.0</div>
+      <p class="achievement-detail">Achieved an overall IELTS band of 7.5, with a near-perfect band 9.0 in the Reading component.</p>
+      <span class="achievement-year">2025</span>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-row reveal">
+      <div class="edu-year-cell"><span class="edu-year">2026 →</span></div>
+      <div class="edu-content">
+        <div class="edu-school">Singapore Institute of Technology (SIT)</div>
+        <div class="edu-level">B.Eng Applied Artificial Intelligence · ASEAN Scholar (Awarded 2026)</div>
+        <div class="edu-results">
+          <span class="edu-badge blue">Applied AI</span>
+          <span class="edu-badge blue">ASEAN Scholarship</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year-cell"><span class="edu-year">2019 – 2025</span></div>
+      <div class="edu-content">
+        <div class="edu-school">Poi Lam High School (SUWA) — Ipoh</div>
+        <div class="edu-level">A-Level Programme</div>
+        <div class="edu-results">
+          <span class="edu-badge">2A 2B</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year-cell"><span class="edu-year">IGCSE</span></div>
+      <div class="edu-content">
+        <div class="edu-school">Poi Lam High School (SUWA) — Ipoh</div>
+        <div class="edu-level">International General Certificate of Secondary Education</div>
+        <div class="edu-results">
+          <span class="edu-badge">7A</span>
+        </div>
+      </div>
+    </div>
+    <div class="edu-row reveal">
+      <div class="edu-year-cell"><span class="edu-year">SPM</span></div>
+      <div class="edu-content">
+        <div class="edu-school">Poi Lam High School (SUWA) — Ipoh</div>
+        <div class="edu-level">Sijil Pelajaran Malaysia</div>
+        <div class="edu-results">
+          <span class="edu-badge">3A</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Leadership</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="leadership-block reveal">
+    <div>
+      <div class="leadership-title">Class Monitor</div>
+      <div class="leadership-sub">Full Secondary Career</div>
+    </div>
+    <div class="leadership-details">
+      Served as Class Monitor across the entirety of secondary school at Poi Lam High School (SUWA), Ipoh. The role encompassed class coordination, maintaining standards, and bridging communication between students and the teaching staff — a position of trust held consistently throughout all secondary years.
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES -->
+<section id="hobbies">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Beyond the Code</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="achievements-grid">
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">♟️</div>
+      <div class="achievement-title">Chess</div>
+      <p class="achievement-detail">An active chess player with a presence on Chess.com. Strategy, pattern recognition, and calculated risk — skills that translate well beyond the board.</p>
+      <span class="achievement-year"><a href="https://www.chess.com/member/Crumpled_you_are" target="_blank" style="color:var(--accent2);text-decoration:none;">chess.com · Crumpled_you_are ↗</a></span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎻</div>
+      <div class="achievement-title">Violin — ABRSM Graduate</div>
+      <p class="achievement-detail">A qualified violinist who completed the ABRSM graded examination programme. Music theory and disciplined practice have been part of life from a young age.</p>
+      <span class="achievement-year">ABRSM Certified</span>
+    </div>
+    <div class="achievement-card reveal">
+      <div class="achievement-icon">🎹</div>
+      <div class="achievement-title">Piano — ALCM Holder</div>
+      <p class="achievement-detail">Holds the ALCM (Associate of London College of Music) diploma in Piano — an advanced performance qualification recognising a high level of musicianship.</p>
+      <span class="achievement-year">ALCM Diploma</span>
+    </div>
+    <div class="achievement-card reveal" style="grid-column: span 3;">
+      <div class="achievement-icon">🎓</div>
+      <div class="achievement-title">Music Tutor — Violin & Piano</div>
+      <p class="achievement-detail">Taught violin and piano to students ranging from age 3 to 40, adapting teaching methods across a wide range of ages and skill levels. Demonstrates patience, communication, and the ability to break down complex skills for diverse learners.</p>
+      <span class="achievement-year">2024 – 2026</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <div class="contact-headline">Let's<br>Connect.</div>
+      <p class="contact-sub">Open to collaborations, project ideas, and conversations about AI, software development, and everything in between.</p>
+      <a href="mailto:aiden0410y@gmail.com" class="btn btn-primary">Send an Email</a>
+    </div>
+    <div class="contact-right reveal">
+      <div class="contact-item">
+        <div class="contact-item-label">Email</div>
+        <div class="contact-item-value"><a href="mailto:aiden0410y@gmail.com">aiden0410y@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Based In</div>
+        <div class="contact-item-value">Malaysia · Singapore</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">University</div>
+        <div class="contact-item-value">Singapore Institute of Technology — Applied AI (2026)</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">Project</div>
+        <div class="contact-item-value"><a href="https://phishguardapp.up.railway.app/" target="_blank">PhishGuard ↗</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-label">GitHub</div>
+        <div class="contact-item-value"><a href="https://github.com" target="_blank">github.com/[your-username] ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Yow Rui Peng</span>
+  <span>© 2026 · Yow Rui Peng</span>
+</footer>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (scrolled / total * 100) + '%';
+  });
+
+  // Scroll reveal
+  const allReveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    let delay = 0;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+        delay += 100;
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  allReveals.forEach(el => revealObserver.observe(el));
+
+  // Parallax lines
+  const lines = document.querySelectorAll('.parallax-line');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    lines[0].style.transform = `translateY(${y * 0.15}px)`;
+    lines[1].style.transform = `translateY(${-y * 0.1}px)`;
+  }, { passive: true });
+
+  // Hero orbs parallax
+  const orb = document.querySelector('.hero-orb');
+  const orb2 = document.querySelector('.hero-orb2');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (orb) orb.style.transform = `translateY(calc(-50% + ${y * 0.2}px))`;
+    if (orb2) orb2.style.transform = `translateY(${-y * 0.15}px)`;
+  }, { passive: true });
+</script>
+</body>
+</html>
